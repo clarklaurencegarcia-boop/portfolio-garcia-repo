@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .auth-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 2rem;
+            width: 100%;
+            max-width: 450px;
+            border: rgb(53, 53, 53) 0.1rem solid;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: black;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgb(85, 85, 85);
+            margin-bottom: 2rem;
+        }
+
+        .tab-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid rgb(163, 163, 163);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: rgb(85, 85, 85);
+            cursor: pointer;
+            transition: all 300ms ease;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .tab:hover {
+            color: black;
+        }
+
+        .tab.active {
+            color: black;
+            border-bottom-color: rgb(53, 53, 53);
+        }
+
+        .form-content {
+            display: none;
+        }
+
+        .form-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: black;
+        }
+
+        .password-input-wrapper {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.9rem;
+            border: rgb(163, 163, 163) 0.1rem solid;
+            border-radius: 0.8rem;
+            font-size: 1rem;
+            font-family: "Poppins", sans-serif;
+            transition: all 300ms ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: rgb(53, 53, 53);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 300ms ease;
+            color: rgb(85, 85, 85);
+        }
+
+        .toggle-password:hover {
+            transform: translateY(-50%) scale(1.1);
+            color: black;
+        }
+
+        .error-message {
+            color: #d32f2f;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+            padding: 0.5rem;
+            background: #ffebee;
+            border-radius: 0.5rem;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        .success-message {
+            color: #2e7d32;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+            padding: 0.5rem;
+            background: #e8f5e9;
+            border-radius: 0.5rem;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: rgb(53, 53, 53);
+            color: white;
+            border: none;
+            border-radius: 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: "Poppins", sans-serif;
+            transition: all 300ms ease;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: rgb(0, 0, 0);
+        }
+
+        .password-requirements {
+            font-size: 0.85rem;
+            color: rgb(85, 85, 85);
+            margin-top: 0.5rem;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: rgb(85, 85, 85);
+        }
+
+        .form-footer a {
+            color: black;
+            text-decoration: underline;
+            text-decoration-color: rgb(181, 181, 181);
+            text-underline-offset: 0.3rem;
+            transition: all 300ms ease;
+            cursor: pointer;
+        }
+
+        .form-footer a:hover {
+            color: grey;
+        }
+
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 1rem;
+            }
+
+            .auth-container {
+                padding: 2rem;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            .tab {
+                font-size: 1rem;
+                padding: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="logo">pnexlau_</div>
+        <p class="subtitle">Welcome to my portfolio</p>
+
+        <div class="tab-container">
+            <button class="tab active" onclick="switchTab('login')">Login</button>
+            <button class="tab" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-form" class="form-content active">
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="login-password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('login-password')">👁️</button>
+                    </div>
+                </div>
+                <div class="error-message" id="login-error"></div>
+                <button type="submit" class="submit-btn">Sign In</button>
+            </form>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-form" class="form-content">
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" required minlength="3">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="register-password" required minlength="6">
+                        <button type="button" class="toggle-password" onclick="togglePassword('register-password')">👁️</button>
+                    </div>
+                    <p class="password-requirements">At least 6 characters</p>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">Repeat Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="register-confirm-password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('register-confirm-password')">👁️</button>
+                    </div>
+                </div>
+                <div class="error-message" id="register-error"></div>
+                <div class="success-message" id="register-success"></div>
+                <button type="submit" class="submit-btn">Sign Up</button>
+            </form>
+            <div class="form-footer">
+                <p>Already have an account? <a onclick="switchToLogin(event)">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is already logged in
+        window.addEventListener('DOMContentLoaded', () => {
+            const currentUser = localStorage.getItem('current_user');
+            if (currentUser) {
+                window.location.href = 'index.html';
+            }
+        });
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            document.querySelectorAll('.form-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            if (tab === 'login') {
+                document.getElementById('login-form').classList.add('active');
+            } else {
+                document.getElementById('register-form').classList.add('active');
+            }
+
+            clearErrors();
+        }
+
+        function switchToLogin(e) {
+            e.preventDefault();
+            document.querySelectorAll('.tab')[0].click();
+        }
+
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function clearErrors() {
+            document.querySelectorAll('.error-message, .success-message').forEach(el => {
+                el.classList.remove('active');
+            });
+        }
+
+        function showError(elementId, message) {
+            clearErrors();
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.classList.add('active');
+        }
+
+        function showSuccess(elementId, message) {
+            clearErrors();
+            const successElement = document.getElementById(elementId);
+            successElement.textContent = message;
+            successElement.classList.add('active');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            clearErrors();
+
+            const email = document.getElementById('register-email').value;
+            const username = document.getElementById('register-username').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+
+            if (password !== confirmPassword) {
+                showError('register-error', 'Passwords do not match!');
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('register-error', 'Password must be at least 6 characters long!');
+                return;
+            }
+
+            if (username.length < 3) {
+                showError('register-error', 'Username must be at least 3 characters long!');
+                return;
+            }
+
+            const existingUser = localStorage.getItem(`user_${email}`);
+            if (existingUser) {
+                showError('register-error', 'An account with this email already exists!');
+                return;
+            }
+
+            const userData = {
+                email,
+                username,
+                password,
+                createdAt: new Date().toISOString()
+            };
+
+            localStorage.setItem(`user_${email}`, JSON.stringify(userData));
+            
+            showSuccess('register-success', 'Registration successful! Please login.');
+            
+            document.getElementById('register-email').value = '';
+            document.getElementById('register-username').value = '';
+            document.getElementById('register-password').value = '';
+            document.getElementById('register-confirm-password').value = '';
+
+            setTimeout(() => {
+                document.querySelectorAll('.tab')[0].click();
+                document.getElementById('login-email').value = email;
+            }, 1500);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            clearErrors();
+
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            const userDataStr = localStorage.getItem(`user_${email}`);
+            
+            if (!userDataStr) {
+                showError('login-error', 'No account found with this email!');
+                return;
+            }
+
+            const userData = JSON.parse(userDataStr);
+
+            if (userData.password !== password) {
+                showError('login-error', 'Incorrect password!');
+                return;
+            }
+
+            localStorage.setItem('current_user', JSON.stringify({ 
+                email: userData.email, 
+                username: userData.username 
+            }));
+
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
